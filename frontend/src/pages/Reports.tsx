@@ -21,6 +21,7 @@ import {
   RefreshCw,
   ClipboardList,
 } from "lucide-react";
+import Swal from "sweetalert2";
 import api from "../services/api";
 
 // =====================================
@@ -325,9 +326,33 @@ const Reports = () => {
   // LOGOUT
   // =====================================
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
+  const handleLogout = async () => {
+    const result = await Swal.fire({
+      icon: "question",
+      title: "Sign out?",
+      text: "Are you sure you want to sign out of Sweety?",
+      showCancelButton: true,
+      confirmButtonText: "Yes, sign out",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#493023",
+      cancelButtonColor: "#BDA58D",
+      background: "#FFFCF8",
+      color: "#493023",
+      iconColor: "#87634B",
+      buttonsStyling: true,
+      customClass: {
+        popup: "rounded-2xl",
+        title: "font-serif",
+        confirmButton: "rounded-lg px-5 py-2",
+        cancelButton: "rounded-lg px-5 py-2",
+      },
+    });
 
+    if (!result.isConfirmed) {
+      return;
+    }
+
+    localStorage.removeItem("token");
     navigate("/login", { replace: true });
   };
 

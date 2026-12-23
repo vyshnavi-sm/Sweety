@@ -55,6 +55,19 @@ export const readingService = {
       throw new Error("Reading not found");
     }
 
+    const existingReadings = await readingRepository.findAllByUser(userId);
+
+    const duplicate = existingReadings.some(
+      (reading) =>
+        reading.id !== id &&
+        reading.date.toISOString().slice(0, 10) === data.date &&
+        reading.slot === data.slot
+    );
+
+    if (duplicate) {
+      throw new Error("A reading already exists for this time slot");
+    }
+
     return readingRepository.updateReading(id, userId, {
       date: new Date(`${data.date}T00:00:00.000Z`),
       slot: data.slot,
